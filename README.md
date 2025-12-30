@@ -1,97 +1,371 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Kloudius App
 
-# Getting Started
+A React Native mobile app with user authentication, built with a modern and elegant UI design.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## 🚀 Quick Start
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+**Want to get running quickly?** Follow these steps:
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-```sh
-# Using npm
-npm start
+2. **For iOS (Mac only):**
+   ```bash
+   cd ios && pod install && cd ..
+   ```
 
-# OR using Yarn
-yarn start
+3. **Start the app:**
+   ```bash
+   # Start Metro bundler (in one terminal)
+   npm start
+
+   # Run on Android (in another terminal)
+   npm run android
+
+   # OR run on iOS (Mac only, in another terminal)
+   npm run ios
+   ```
+
+That's it! The app should launch on your simulator or device.
+
+---
+
+## 📖 What This App Does
+
+This is a **mobile authentication app** that allows users to:
+- ✅ Sign up with name, email, and password
+- ✅ Log in with their credentials
+- ✅ View their profile on the home screen
+- ✅ Sign out securely
+
+### Key Features
+
+**User Features:**
+- Beautiful login and signup screens with gradient designs
+- Real-time form validation with helpful error messages
+- Password visibility toggle (eye icon)
+- Secure session management (stays logged in after closing app)
+- Clean, modern home screen with user information
+
+**Technical Features:**
+- Built with TypeScript for better code quality
+- Custom reusable UI components
+- Consistent design system (colors, fonts, spacing)
+- Smooth animations and transitions
+- Works on both iOS and Android
+
+---
+
+## 📋 Requirements
+
+Before you start, make sure you have:
+
+### All Platforms
+- **Node.js** version 20 or higher - [Download here](https://nodejs.org/)
+- **npm** (comes with Node.js)
+
+### For Android Development
+- **Android Studio** - [Download here](https://developer.android.com/studio)
+- **Java JDK** version 17 or higher
+- Android SDK (installed through Android Studio)
+- Android emulator or physical device
+
+### For iOS Development (Mac Only)
+- **Xcode** - [Download from Mac App Store](https://apps.apple.com/app/xcode/id497799835)
+- **CocoaPods** - Install with: `sudo gem install cocoapods`
+
+---
+
+## 🛠️ Detailed Setup
+
+### Step 1: Install Required Software
+
+#### For Android:
+1. Download and install [Android Studio](https://developer.android.com/studio)
+2. Open Android Studio and install the Android SDK (API level 33 or higher)
+3. Create an Android Virtual Device (AVD) or connect a physical Android device
+4. Set up environment variables (add to your `~/.zshrc` or `~/.bash_profile`):
+   ```bash
+   export ANDROID_HOME=$HOME/Library/Android/sdk
+   export PATH=$PATH:$ANDROID_HOME/emulator
+   export PATH=$PATH:$ANDROID_HOME/platform-tools
+   ```
+
+#### For iOS (Mac only):
+1. Install Xcode from the Mac App Store
+2. Install Xcode Command Line Tools:
+   ```bash
+   xcode-select --install
+   ```
+3. Install CocoaPods:
+   ```bash
+   sudo gem install cocoapods
+   ```
+
+### Step 2: Install Project Dependencies
+
+1. Navigate to the project folder:
+   ```bash
+   cd MobileApp
+   ```
+
+2. Install JavaScript dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Install iOS dependencies (Mac only):
+   ```bash
+   cd ios
+   pod install
+   cd ..
+   ```
+
+---
+
+## 🏃 Running the App
+
+### Running on Android
+
+1. **Start Metro bundler** (JavaScript bundler):
+   ```bash
+   npm start
+   ```
+   Keep this terminal window open.
+
+2. **In a new terminal**, run:
+   ```bash
+   npm run android
+   ```
+
+**Before running, make sure:**
+- Android emulator is running, OR
+- Physical Android device is connected with USB debugging enabled
+
+**Check if device is connected:**
+```bash
+adb devices
 ```
 
-## Step 2: Build and run your app
+### Running on iOS (Mac only)
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+1. **Start Metro bundler**:
+   ```bash
+   npm start
+   ```
+   Keep this terminal window open.
 
-### Android
+2. **In a new terminal**, run:
+   ```bash
+   npm run ios
+   ```
 
-```sh
-# Using npm
-npm run android
+**Before running, make sure:**
+- Xcode is installed
+- iOS Simulator is available, OR
+- Physical iOS device is connected
 
-# OR using Yarn
-yarn android
+---
+
+## 📁 Project Structure
+
+Here's how the project is organized:
+
+```
+MobileApp/
+├── src/
+│   ├── components/          # Reusable UI components
+│   │   ├── StandardInput.tsx         # Input fields (email, password, etc.)
+│   │   └── GradientButton.tsx        # Buttons with gradient styling
+│   ├── context/             # App state management
+│   │   └── AuthContext.tsx           # Handles login/logout/signup
+│   ├── navigation/          # Screen navigation
+│   │   └── AppNavigator.tsx          # Routes between screens
+│   ├── screens/             # App screens
+│   │   ├── LoginScreen.tsx           # Login page
+│   │   ├── SignupScreen.tsx          # Sign up page
+│   │   └── HomeScreen.tsx            # Home page (after login)
+│   └── theme/               # Design settings
+│       ├── colors.ts                 # Color palette
+│       ├── typography.ts             # Font sizes and styles
+│       └── spacing.ts                # Spacing and sizing
+├── android/                 # Android-specific code
+├── ios/                     # iOS-specific code
+├── App.tsx                  # Main app component
+└── package.json             # Project dependencies
 ```
 
-### iOS
+---
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+## 🎨 Design System
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+The app uses a consistent design system:
 
-```sh
-bundle install
+### Colors
+- **Primary**: Purple gradient (`#8b5cf6` to `#7c3aed`)
+- **Secondary**: Pink gradient (`#ec4899` to `#db2777`)
+- **Neutral**: Gray shades for text and backgrounds
+- **Semantic**: Colors for success, error, warning, and info messages
+
+### Typography
+- Font sizes range from `xs` (extra small) to `5xl` (extra large)
+- Font weights: regular, medium, semibold, bold
+
+### Spacing
+- Consistent spacing scale from `xs` (4px) to `3xl` (64px)
+- Border radius options for rounded corners
+
+---
+
+## 🔐 How Authentication Works
+
+### Sign Up Process
+1. User enters their name, email, and password
+2. App validates all fields (checks email format, password length)
+3. App checks if email is already registered
+4. If valid, saves user information and automatically logs them in
+
+### Login Process
+1. User enters email and password
+2. App checks if the account exists
+3. If account doesn't exist: Shows error "Account not created. Please sign up first."
+4. If account exists but password is wrong: Shows password error
+5. If correct: User is logged in and redirected to home screen
+
+### Session Management
+- User stays logged in even after closing the app
+- App automatically navigates based on login status
+- Sign out clears the session and returns to login screen
+
+---
+
+## 📝 Available Commands
+
+| Command | Description |
+|---------|-------------|
+| `npm start` | Start Metro bundler (JavaScript bundler) |
+| `npm run android` | Build and run on Android |
+| `npm run ios` | Build and run on iOS (Mac only) |
+| `npm test` | Run tests |
+| `npm run lint` | Check code for errors |
+
+---
+
+## 🔄 Development Tips
+
+### Making Changes
+1. Edit any file in the `src/` folder
+2. Save the file
+3. The app will automatically refresh (Fast Refresh)
+
+### Full Reload
+If you need to fully reload the app:
+- **Android**: Press `R` twice in the terminal, or press `Ctrl+M` (Windows/Linux) / `Cmd+M` (Mac) in the emulator
+- **iOS**: Press `R` in the iOS Simulator
+
+---
+
+## 🐛 Common Problems & Solutions
+
+### Android Issues
+
+**Problem: Emulator not found**
+```bash
+# List available emulators
+emulator -list-avds
+
+# Start an emulator (replace <AVD_NAME> with actual name)
+emulator -avd <AVD_NAME> &
 ```
 
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
+**Problem: Metro bundler cache issues**
+```bash
+# Clear cache and restart
+npm start -- --reset-cache
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+**Problem: Build errors**
+```bash
+# Clean Android build
+cd android
+./gradlew clean
+cd ..
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### iOS Issues (Mac only)
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+**Problem: Pod installation fails**
+```bash
+cd ios
+pod deintegrate
+pod install
+cd ..
+```
 
-## Step 3: Modify your app
+**Problem: Build errors**
+```bash
+# Clean iOS build
+cd ios
+rm -rf build
+cd ..
+```
 
-Now that you have successfully run the app, let's make changes!
+---
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## 📦 Main Dependencies
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+**Core Libraries:**
+- `react` - UI framework
+- `react-native` - Mobile app framework
+- `@react-navigation/native` - Navigation between screens
+- `@react-native-async-storage/async-storage` - Local data storage
+- `react-native-linear-gradient` - Gradient backgrounds
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+**Development Tools:**
+- `typescript` - Type-safe JavaScript
+- `eslint` - Code quality checker
+- `jest` - Testing framework
 
-## Congratulations! :tada:
+---
 
-You've successfully run and modified your React Native App. :partying_face:
+## ⚠️ Important Notes
 
-### Now what?
+**This is a demo app:**
+- User data is stored locally on the device (AsyncStorage)
+- Passwords are stored in plain text (not secure for production)
+- No backend server connection
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+**For production use, you would need:**
+- Backend API server
+- Password hashing (bcrypt)
+- Secure authentication (JWT tokens)
+- Database for user storage
+- Password reset functionality
+- Email verification
 
-# Troubleshooting
+---
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## 🚀 Future Improvements
 
-# Learn More
+Potential features to add:
+- Backend API integration
+- Secure password hashing
+- Password reset functionality
+- Email verification
+- Social media login (Google, Facebook)
+- Biometric authentication (Face ID, Touch ID)
+- Offline mode support
 
-To learn more about React Native, take a look at the following resources:
+---
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+## 📄 License
+
+This project is private and proprietary.
+
+---
+
+Built with ❤️ using React Native

@@ -3,6 +3,16 @@ import React
 import React_RCTAppDelegate
 import ReactAppDependencyProvider
 
+// Hide keyboard accessory view for password fields
+extension UITextField {
+    open override var inputAccessoryView: UIView? {
+        if self.isSecureTextEntry {
+            return UIView(frame: CGRect.zero)
+        }
+        return super.inputAccessoryView
+    }
+}
+
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
   var window: UIWindow?
